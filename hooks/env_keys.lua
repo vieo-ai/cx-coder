@@ -1,81 +1,21 @@
---- Configures environment variables for the installed tool
+--- Exports environment variables and path adjustments for Mise
 --- Documentation: https://mise.jdx.dev/tool-plugin-development.html#envkeys-hook
---- @param ctx {path: string, runtimeVersion: string, sdkInfo: table} Context
---- @return table[] List of environment variable definitions
+--- @param ctx {path: string, version: string} Context
 function PLUGIN:EnvKeys(ctx)
     local mainPath = ctx.path
-    -- local sdkInfo = ctx.sdkInfo[PLUGIN.name]
-    -- local version = sdkInfo.version
+    local os_type = RUNTIME.osType:lower()
+    local sep = os_type == "windows" and "\\" or "/"
+    local clause_data = os.getenv("CLAUSE_DATA_DIR") or ""
+    local clause_cache = os.getenv("CLAUSE_CACHE_DIR") or ""
 
-    -- Basic configuration (minimum required for most tools)
-    -- This adds the bin directory to PATH so the tool can be executed
+    local config_dir = (clause_data ~= "") and (clause_data .. sep .. "coder") or (mainPath .. sep .. "config")
+    local cache_dir = (clause_cache ~= "") and (clause_cache .. sep .. "coder") or (mainPath .. sep .. "cache")
+
     return {
-        {
-            key = "PATH",
-            value = mainPath .. "/bin",
-        },
+        { key = "PATH", value = mainPath },
+        { key = "CODER_HOME", value = mainPath },
+        { key = "CODER_CONFIG_DIR", value = config_dir },
+        { key = "CODER_CACHE_DIR", value = cache_dir },
+        { key = "CODER_TELEMETRY_ENABLE", value = "false" },
     }
-
-    -- Example: Tool-specific environment variables
-    --[[
-    return {
-        {
-            key = "<TOOL>_HOME",
-            value = mainPath,
-        },
-        {
-            key = "PATH",
-            value = mainPath .. "/bin",
-        },
-        -- Multiple PATH entries are automatically merged
-        {
-            key = "PATH",
-            value = mainPath .. "/scripts",
-        },
-    }
-    --]]
-
-    -- Example: Library paths for compiled tools
-    --[[
-    return {
-        {
-            key = "PATH",
-            value = mainPath .. "/bin",
-        },
-        {
-            key = "LD_LIBRARY_PATH",
-            value = mainPath .. "/lib",
-        },
-        {
-            key = "PKG_CONFIG_PATH",
-            value = mainPath .. "/lib/pkgconfig",
-        },
-    }
-    --]]
-
-    -- Example: Platform-specific configuration
-    --[[
-    local env_vars = {
-        {
-            key = "PATH",
-            value = mainPath .. "/bin",
-        },
-    }
-
-    -- RUNTIME object is provided by mise/vfox
-    if RUNTIME.osType == "Darwin" then
-        table.insert(env_vars, {
-            key = "DYLD_LIBRARY_PATH",
-            value = mainPath .. "/lib",
-        })
-    elseif RUNTIME.osType == "Linux" then
-        table.insert(env_vars, {
-            key = "LD_LIBRARY_PATH",
-            value = mainPath .. "/lib",
-        })
-    end
-    -- Windows doesn't use these library path variables
-
-    return env_vars
-    --]]
 end
