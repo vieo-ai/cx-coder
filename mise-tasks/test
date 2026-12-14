@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
-#MISE description="Run plugin tests - install and execute tool"
 set -euo pipefail
 
-mise plugin link --force <TOOL> .
+echo "[test] Linking local coder plugin..."
+mise plugins link --force coder .
 mise cache clear
-mise install <TOOL>@1.0.0
 
-# Capture and display the output while also verifying it
-output=$(mise exec "<TOOL>@1.0.0" -- "<TOOL>" --version)
-echo "<TOOL> output: $output"
+echo "[test] Installing coder@latest..."
+mise install coder@latest
 
-if echo "$output" | grep -q '<TOOL>@1.0.0'; then
-    echo "✓ Tests passed"
+echo "[test] Verifying Coder binary version..."
+output=$(mise exec coder@latest -- coder version)
+echo "$output"
+
+if echo "$output" | grep -qiE 'coder|v[0-9]+\.[0-9]+\.[0-9]+'; then
+    echo "[test] Verified Coder successfully provisioned."
 else
-    echo "✗ Test failed: expected version <TOOL>@1.0.0"
+    echo "[test] Unexpected coder version output: $output"
     exit 1
 fi
