@@ -10,7 +10,7 @@ function PLUGIN:PreInstall(ctx)
     if os_type == "windows" then
         filename = string.format("coder_%s_windows_%s.zip", ver, arch)
     elseif os_type == "darwin" then
-        filename = string.format("coder_%s_darwin_%s.tar.gz", ver, arch)
+        filename = string.format("coder_%s_darwin_%s.zip", ver, arch)
     else
         filename = string.format("coder_%s_linux_%s.tar.gz", ver, arch)
     end
