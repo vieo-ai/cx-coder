@@ -4,22 +4,22 @@
 
 PLUGIN = { -- luacheck: ignore
     -- Required: Plugin metadata name
-    name = "<TOOL>",
+    name = "coder",
 
     -- Required: Plugin metadata version
     version = "1.0.0",
 
     -- Optional: Plugin description
-    description = "A mise tool plugin for <TOOL>",
+    description = "ClauseOS Hermetic Coder Self-Hosted Workspace Server & CLI",
 
     -- Optional: Plugin author
-    author = "<GITHUB_USER>",
+    author = "vieo-ai",
 
     -- Optional: License name
-    license = "MIT",
+    license = "AGPL-3.0",
 
     -- Optional: Plugin homepage
-    homepage = "https://github.com/<GITHUB_USER>/mise-<TOOL>",
+    homepage = "https://github.com/vieo-ai/cx-coder",
 
     -- Optional: Legacy version files this plugin can parse
     -- legacyFilenames = {
